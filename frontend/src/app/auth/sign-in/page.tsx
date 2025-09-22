@@ -94,7 +94,7 @@ export default function SignIn() {
             </form>
           </Form>
           <p className="mt-2 text-sm text-center">
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <Link href="/auth/sign-up" className="underline">
               Sign up
             </Link>

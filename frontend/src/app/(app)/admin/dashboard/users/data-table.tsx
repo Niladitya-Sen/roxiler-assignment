@@ -65,7 +65,7 @@ export function DataTable<TData, TValue>({
           if (columnValue == null) return false;
           return String(columnValue).toLowerCase().includes(searchValue);
         } catch (error) {
-          // Column doesn't exist, skip it
+          console.log(error);
           return false;
         }
       });
@@ -89,7 +89,9 @@ export function DataTable<TData, TValue>({
         <Select
           value={(table.getColumn("role")?.getFilterValue() as string) ?? "all"}
           onValueChange={(value) =>
-            table.getColumn("role")?.setFilterValue(value === "all" ? undefined : value)
+            table
+              .getColumn("role")
+              ?.setFilterValue(value === "all" ? undefined : value)
           }
         >
           <SelectTrigger className="w-[200px]">

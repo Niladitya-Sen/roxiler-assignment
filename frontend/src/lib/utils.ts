@@ -6,10 +6,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export async function fetcher(
-  input: RequestInfo,
-  init?: RequestInit
-): Promise<{ data?: any; error?: string }> {
+export async function fetcher(input: RequestInfo, init?: RequestInit) {
   const res = await fetch(input, {
     ...init,
     credentials: "include",

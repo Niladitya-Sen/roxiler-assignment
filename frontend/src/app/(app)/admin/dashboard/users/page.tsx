@@ -1,3 +1,4 @@
+import AddUserDialog from "@/components/add-user-dialog";
 import {
   Card,
   CardAction,
@@ -6,14 +7,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { API_URL } from "@/env";
+import { fetcher } from "@/lib/utils";
+import { cookies } from "next/headers";
 import { columns, User } from "./columns";
 import { DataTable } from "./data-table";
-import { fetcher } from "@/lib/utils";
-import { API_URL } from "@/env";
-import { cookies } from "next/headers";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import AddUserDialog from "@/components/add-user-dialog";
 
 async function getData(q: string): Promise<User[]> {
   const cookieStore = await cookies();

@@ -18,7 +18,16 @@ import { useEffect, useState } from "react";
 export default function Home() {
   const auth = useAuth();
   const [search, setSearch] = useState("");
-  const [stores, setStores] = useState<any[]>([]);
+  /** ts-ignore */
+  const [stores, setStores] = useState<
+    {
+      id: string;
+      name: string;
+      description: string;
+      location: string;
+      rating: number;
+    }[]
+  >([]);
 
   useEffect(() => {
     const fetchStores = async () => {
